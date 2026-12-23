@@ -12,10 +12,13 @@ public sealed class CloseSession(ISessionRepository sessions, IHostGateway gatew
         if (session is null || !session.Involves(callerDeviceId))
             return Result<RemoteSession>.Fail(Error.SessionNotFound);
 
+        var expected = session.Status;
         if (!session.TryClose(clock.GetUtcNow()))
             return Result<RemoteSession>.Fail(Error.Conflict);
 
-        await sessions.UpdateAsync(session, ct);
+        if (!await sessions.TryUpdateAsync(session, expected, ct))
+            return Result<RemoteSession>.Fail(Error.Conflict);
+
         await gateway.NotifySessionClosedAsync(session, ct);
         return Result<RemoteSession>.Ok(session);
     }

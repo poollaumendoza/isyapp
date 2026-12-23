@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/IsyApp.Application/IsyApp.Application.csproj" />
     <Project Path="src/IsyApp.Domain/IsyApp.Domain.csproj" />
+    <Project Path="src/IsyApp.Infrastructure/IsyApp.Infrastructure.csproj" />
     <Project Path="src/IsyApp.Shared/IsyApp.Shared.csproj" />
   </Folder>
 </Solution>

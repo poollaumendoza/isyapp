@@ -13,10 +13,13 @@ public sealed class StartSession(ISessionRepository sessions, TimeProvider clock
         if (session is null || session.HostDeviceId != hostDeviceId)
             return Result<RemoteSession>.Fail(Error.SessionNotFound);
 
+        var expected = session.Status;
         if (!session.TryStart(clock.GetUtcNow()))
             return Result<RemoteSession>.Fail(Error.Conflict);
 
-        await sessions.UpdateAsync(session, ct);
+        if (!await sessions.TryUpdateAsync(session, expected, ct))
+            return Result<RemoteSession>.Fail(Error.Conflict);
+
         return Result<RemoteSession>.Ok(session);
     }
 }

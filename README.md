@@ -8,9 +8,9 @@ Escritorio remoto propio para uso personal. Windows, conexión por internet. .NE
 | IsyApp.Domain | Entidades y reglas | Hecho |
 | IsyApp.Application | Casos de uso y puertos | Hecho |
 | IsyApp.Shared | Mensajes de pantalla y entrada | Inicial |
-| IsyApp.Infrastructure | SQL Server (ADO.NET + SP), captura, input | Pendiente |
+| IsyApp.Infrastructure | SQL Server con ADO.NET y SP | Hecho, sin probar contra SQL Server |
 | IsyApp.Server | ASP.NET Core + SignalR | Pendiente |
-| IsyApp.Host / IsyApp.Viewer | WPF | Pendiente |
+| IsyApp.Host / IsyApp.Viewer | WPF, captura e input | Pendiente |
 
 ## Acceso
 1. Cada equipo se registra con su clave pública.
@@ -27,3 +27,6 @@ Escritorio remoto propio para uso personal. Windows, conexión por internet. .NE
 
 ## Compilar
     dotnet build
+
+## Base de datos
+Crear una base vacía y ejecutar `database/001_schema.sql` (SSMS o sqlcmd).
